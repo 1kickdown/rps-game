@@ -1,0 +1,91 @@
+:root {
+  --accent: #7c5cff;
+  --accent-glow: rgba(124, 92, 255, 0.45);
+  --win: #2ecc71;
+  --lose: #ff5c6c;
+  --draw: #f1c40f;
+  --surface: #161a2b;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% -10%, #2a2160 0%, #0f1220 55%) fixed;
+}
+
+.game {
+  max-width: 760px;
+}
+
+.game-title {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 24px var(--accent-glow);
+}
+
+.commit-card {
+  background: var(--surface);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.hmac {
+  display: block;
+  word-break: break-all;
+  color: #9ad1ff;
+}
+
+.move-card {
+  width: 100%;
+  min-height: 96px;
+  padding: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: inherit;
+  background: var(--surface);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.move-card:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.move-card:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.move-card.is-chosen {
+  opacity: 1;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.move-card.is-computer {
+  opacity: 1;
+  border-color: var(--draw);
+  box-shadow: 0 0 0 3px rgba(241, 196, 15, 0.35);
+}
+
+.result {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.versus {
+  font-size: 1.25rem;
+}
+
+.outcome {
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.outcome-win { color: var(--win); }
+.outcome-lose { color: var(--lose); }
+.outcome-draw { color: var(--draw); }

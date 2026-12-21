@@ -18,13 +18,16 @@ public static class MovesValidator
         var seen = new HashSet<string> (StringComparer.OrdinalIgnoreCase);
         foreach (string raw in moves)
         {
-            string name = raw.Trim();
-            if (name.Length == 0)
+            string name = raw?.Trim() ?? string.Empty;
+            if (name.Length == 0){
                 return "Move names cannot be empty.";
-            if (name.Length > MaxNameLength)
+            }
+            if (name.Length > MaxNameLength){
                 return $"Move names cannot be longer than {MaxNameLength} characters.";
-            if (!seen.Add(name))
+            }
+            if (!seen.Add(name)){
                 return $"Duplicate move name: {name}.";
+            }
         }
         return null;
     }

@@ -49,6 +49,12 @@ public class MovesValidatorTests
     }
 
     [Fact]
+    public void NullName_IsRejected_NotACrash()
+    {
+        Assert.NotNull(MovesValidator.Validate(new[] { "Rock", null!, "Paper" }));
+    }
+
+    [Fact]
     public void NameAtMaxLength_IsAccepted_AndOneLongerIsRejected()
     {
         string longest = new('x', MovesValidator.MaxNameLength);
