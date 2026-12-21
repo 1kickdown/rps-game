@@ -3,7 +3,7 @@
 A one-player web game. It starts as classic Rock / Paper / Scissors, but the
 rules work for any odd number of moves, not only three.
 
-**Live demo:** _link will be added after deployment_
+**Live demo:** https://rps-game-mssq.onrender.com
 
 ## How to play
 
