@@ -89,3 +89,11 @@ body {
 .outcome-win { color: var(--win); }
 .outcome-lose { color: var(--lose); }
 .outcome-draw { color: var(--draw); }
+
+.verdict {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.verdict-ok { color: var(--win); }
+.verdict-bad { color: var(--lose); }

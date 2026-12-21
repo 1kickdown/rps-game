@@ -1,10 +1,14 @@
 import { startRound, play, ApiError } from './api.js';
+import { verifyCommitment } from './verify.js';
 
 const DEFAULT_MOVES = ['Rock', 'Scissors', 'Paper'];
 const STATUS_NOT_FOUND = 404;
 const WAITING_TEXT = 'Starting a round…';
 const NO_COMMITMENT_TEXT = '—';
 const OUTCOME_TEXT = { win: 'You win!', lose: 'You lose', draw: 'Draw' };
+
+const VERIFIED_TEXT = 'Verified: the computer played the move it committed to.';
+const MISMATCH_TEXT = 'Mismatch: the computer changed its move!';
 
 const errorBox = document.getElementById('error');
 const hmacBox = document.getElementById('hmac');
@@ -14,6 +18,8 @@ const playerMoveBox = document.getElementById('player-move');
 const computerMoveBox = document.getElementById('computer-move');
 const outcomeBox = document.getElementById('outcome');
 const againButton = document.getElementById('again');
+const keyBox = document.getElementById('key');
+const verdictBox = document.getElementById('verdict');
 
 let moves = DEFAULT_MOVES;
 let round = null;
@@ -82,12 +88,20 @@ function showResult(playerIndex, answer) {
   againButton.classList.remove('d-none');
 }
 
+async function showVerification(answer) {
+  keyBox.textContent = answer.key;
+  const verified = await verifyCommitment(answer.key, moves[answer.computerMove], round.hmac);
+  verdictBox.textContent = verified ? VERIFIED_TEXT : MISMATCH_TEXT;
+  verdictBox.className = `verdict ${verified ? 'verdict-ok' : 'verdict-bad'}`;
+}
+
 async function choose(playerIndex) {
   hideError();
   setMovesEnabled(false);
 
+  let answer;
   try {
-    showResult(playerIndex, await play(round.roundId, playerIndex));
+    answer = await play(round.roundId, playerIndex);
   } catch (error) {
     showError(error.message);
     if (error instanceof ApiError && error.status === STATUS_NOT_FOUND) {
@@ -95,7 +109,11 @@ async function choose(playerIndex) {
     } else {
       setMovesEnabled(true);
     }
+    return;
   }
+
+  showResult(playerIndex, answer);
+  await showVerification(answer);
 }
 
 againButton.addEventListener('click', () => {
