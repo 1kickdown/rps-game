@@ -13,7 +13,7 @@ body {
 }
 
 .game {
-  max-width: 760px;
+  max-width: 48rem;
 }
 
 .game-title {
@@ -35,7 +35,7 @@ body {
 
 .move-card {
   width: 100%;
-  min-height: 96px;
+  min-height: 6rem;
   padding: 1rem;
   font-size: 1.25rem;
   font-weight: 700;
@@ -110,4 +110,10 @@ body {
 
 .sortable-ghost {
   opacity: 0.4;
+}
+
+@media (min-width: 1400px) {
+  html {
+    font-size: 125%;
+  }
 }
