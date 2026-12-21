@@ -97,3 +97,17 @@ body {
 
 .verdict-ok { color: var(--win); }
 .verdict-bad { color: var(--lose); }
+
+.drag-handle {
+  padding: 0.4rem 0.25rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--bs-secondary-color);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.sortable-ghost {
+  opacity: 0.4;
+}

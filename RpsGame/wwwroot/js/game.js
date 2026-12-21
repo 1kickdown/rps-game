@@ -1,5 +1,7 @@
 import { startRound, play, ApiError } from './api.js';
 import { verifyCommitment } from './verify.js';
+import { initSettings } from './settings.js';
+
 
 const DEFAULT_MOVES = ['Rock', 'Scissors', 'Paper'];
 const STATUS_NOT_FOUND = 404;
@@ -119,6 +121,15 @@ async function choose(playerIndex) {
 againButton.addEventListener('click', () => {
   hideError();
   begin();
+});
+
+initSettings({
+  getMoves: () => moves,
+  onSave: (newMoves) => {
+    moves = newMoves;
+    hideError();
+    begin();
+  },
 });
 
 begin();
